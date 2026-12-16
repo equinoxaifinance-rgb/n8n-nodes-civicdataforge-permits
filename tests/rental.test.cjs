@@ -2,6 +2,13 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {RentalPermits} = require('../dist/nodes/RentalPermits/RentalPermits.node.js');
 const node = new RentalPermits();
+test('example loads the exact published node name and coverage operation',()=>{
+    const pkg=require('../package.json');
+    const step=require('../example.json').nodes.find(n=>n.name==='Coverage');
+    assert.equal(pkg.name,'n8n-nodes-civicdataforge-rental-permits');
+    assert.equal(step.type,pkg.name+'.'+node.description.name);
+    assert.equal(step.parameters.operation,'coverage');
+});
 test('33 free choices include Sarasota city, not county; keep unpublished Houston standing null',async()=>{
     const options=node.description.properties.find(p=>p.name==='city').options;
     assert.equal(options.length,33);

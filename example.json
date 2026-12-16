@@ -16,7 +16,7 @@
     {
       "id": "984271ee-bff3-423c-9308-855826123500",
       "name": "Coverage",
-      "type": "n8n-nodes-civicdataforge-permits.rentalPermits",
+      "type": "n8n-nodes-civicdataforge-rental-permits.rentalPermits",
       "parameters": {
         "operation": "coverage"
       },

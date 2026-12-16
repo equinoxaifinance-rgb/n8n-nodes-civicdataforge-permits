@@ -4,6 +4,8 @@ Find the right jurisdiction before ordering a rental permit report. A city certi
 
 ## First run
 
+On self-hosted n8n, install `n8n-nodes-civicdataforge-rental-permits` under Settings → Community nodes. The node is called **CivicDataForge Rental Permits**. The example uses only the public coverage directory.
+
 Import example.json from this repository, then execute the workflow. List Coverage returns one item per market with its key, lookup type and ordering availability. No account or payment is needed to list coverage.
 
 ## Choose an action
