@@ -1,0 +1,48 @@
+{
+  "name": "n8n-nodes-civicdataforge-permits",
+  "version": "1.0.0",
+  "description": "Check short-term rental permits, see city rule changes and retrieve purchased CivicDataForge reports",
+  "license": "MIT",
+  "author": {
+    "name": "CivicDataForge",
+    "email": "civicdataforgehq@gmail.com"
+  },
+  "homepage": "https://civicdataforge.steellantern.com/",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/icons.cjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test tests/*.test.cjs",
+    "lint": "n8n-node lint"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/CdfReportApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/RentalPermits/RentalPermits.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "0.50.5",
+    "n8n-workflow": "2.16.0",
+    "typescript": "5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/equinoxaifinance-rgb/n8n-nodes-civicdataforge-permits.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

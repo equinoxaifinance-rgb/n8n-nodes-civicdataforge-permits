@@ -1,0 +1,46 @@
+{
+  "name": "Explore rental permit coverage",
+  "active": false,
+  "nodes": [
+    {
+      "id": "d0733b0a-cb21-4482-b2df-742a4897a911",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "984271ee-bff3-423c-9308-855826123500",
+      "name": "Coverage",
+      "type": "n8n-nodes-civicdataforge-permits.rentalPermits",
+      "parameters": {
+        "operation": "coverage"
+      },
+      "typeVersion": 1,
+      "position": [
+        280,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

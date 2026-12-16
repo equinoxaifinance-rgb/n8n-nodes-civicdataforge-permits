@@ -1,0 +1,39 @@
+name: Check and publish CivicDataForge Permits
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        required: true
+        description: Reviewed commit SHA
+        type: string
+      release:
+        description: Publish to npm after checks
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.sha == inputs.commit && github.repository == 'equinoxaifinance-rgb/n8n-nodes-civicdataforge-permits'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npm run lint
+      - run: npm pack --ignore-scripts
+      - run: node scripts/verify.cjs
+      - if: inputs.release
+        run: npm publish n8n-nodes-civicdataforge-permits-1.0.0.tgz --ignore-scripts --access public --provenance
