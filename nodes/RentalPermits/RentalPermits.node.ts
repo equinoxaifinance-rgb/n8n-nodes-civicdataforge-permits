@@ -87,7 +87,7 @@ export class RentalPermits implements INodeType {
 					{ name: 'Get Purchased Report', value: 'report', action: 'Get a purchased permit report' },
 					{ name: 'Prepare Order', value: 'order', action: 'Prepare an order without charging' },
 				],default:'report'},
-			{displayName:'Plan',name:'plan',type:'options',default:'audit',options:[{name:'Single Audit',value:'audit'},{name:'Weekly Monitoring',value:'monitoring'},{name:'Portfolio',value:'portfolio'}],displayOptions:{show:{operation:['order']}}},
+			{displayName:'Plan',name:'plan',type:'options',required:true,default:'audit',options:[{name:'Single Audit',value:'audit'},{name:'Weekly Monitoring',value:'monitoring'},{name:'Portfolio',value:'portfolio'}],displayOptions:{show:{operation:['order']}}},
 			{displayName:'Market Key',name:'market',type:'string',default:'',required:true,description:'Use an orderable key from List Coverage',displayOptions:{show:{operation:['order']}}},
 			{displayName:'Addresses',name:'addresses',type:'string',typeOptions:{rows:5},default:'',required:true,description:'One address per line in this market. Saves the order and returns checkout for manual payment.',displayOptions:{show:{operation:['order']}}},
 			{ displayName: 'Location', name: 'city', type: 'options', required: true, default: '',

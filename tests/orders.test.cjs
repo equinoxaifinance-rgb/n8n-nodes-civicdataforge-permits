@@ -1,6 +1,18 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {RentalPermits}=require('../dist/nodes/RentalPermits/RentalPermits.node.js');
 const node=new RentalPermits();
+test('Prepare Order requires a plan and rejects missing or invalid choices before intake',async()=>{
+ const plan=node.description.properties.find(p=>p.name==='plan');
+ assert.equal(plan.required,true);
+ assert.deepEqual(plan.displayOptions.show.operation,['order']);
+ assert.deepEqual(plan.options.map(o=>o.value),['audit','monitoring','portfolio']);
+ let calls=0;
+ for(const choice of [undefined,'','invalid']){
+  await assert.rejects(run({operation:'order',market:'denver',addresses:'100 Main St',plan:choice},
+   {httpRequest(){calls++}}));
+ }
+ assert.equal(calls,0);
+});
 const run=async(input,helpers)=> (await node.execute.call({getInputData:()=>[{}],getNode:()=>({name:'review',type:'rentalPermits',typeVersion:1}),getNodeParameter:k=>input[k],continueOnFail:()=>false,helpers}))[0][0].json;
 test('order never pays or returns evidence and rejects an untrusted checkout',async()=>{
  const input={operation:'order',market:'denver',addresses:'100 Main St\n101 Main St',plan:'audit'};

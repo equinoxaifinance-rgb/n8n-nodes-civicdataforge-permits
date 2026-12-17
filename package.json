@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-civicdataforge-rental-permits",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check short-term rental permits, see city rule changes and retrieve purchased CivicDataForge reports",
   "license": "MIT",
   "author": {
